@@ -1,0 +1,48 @@
+name: corretor_app
+description: Aplicativo para corretores de seguros.
+version: 1.0.0+1
+
+environment:
+  sdk: '^3.12.0'
+  flutter: '>=3.24.0'
+
+dependencies:
+  flutter:
+    sdk: flutter
+
+  # Supabase (banco + auth)
+  supabase_flutter: ^2.5.0
+
+  # Banco local SQLite (modo offline)
+  sqflite: ^2.3.3+1
+  sqflite_common_ffi: ^2.3.4
+  path_provider: ^2.1.2
+
+  # Conectividade para detectar online/offline
+  connectivity_plus: ^6.0.3
+
+  # UUIDs para IDs locais
+  uuid: ^4.4.0
+
+  # Formatação de datas
+  intl: ^0.19.0
+
+  # Gerenciamento de estado
+  flutter_riverpod: ^2.5.1
+
+  # Navegação
+  go_router: ^14.2.0
+
+  # UI components extras
+  flutter_svg: ^2.0.10+1
+  flutter_dotenv: ^5.1.0
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^4.0.0
+
+flutter:
+  uses-material-design: true
+  assets:
+    - .env
