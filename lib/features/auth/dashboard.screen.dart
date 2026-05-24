@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 import '../../core/sync/sync_manager.dart';
 import 'clientes_screen.dart';
+import '../propostas/propostas_screen.dart';
 
 // ─────────────────────────────────────────────────────────────
 // PALETA DE CORES
@@ -604,6 +605,8 @@ class _DashboardScreenState extends State<DashboardScreen> {
     switch (_menuSelecionado) {
       case 1:
         return const ClientesScreen(standalone: false);
+      case 2:
+        return const PropostasScreen(standalone: false);
       default:
         if (_loading) {
           return Center(child: CircularProgressIndicator(color: _Cores.verde));

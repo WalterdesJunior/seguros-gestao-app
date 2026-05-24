@@ -11,16 +11,12 @@ class _C {
   static const primario = Color(0xFF0F1C2E);
   static const verde = Color(0xFF1D9E75);
   static const verdeClaro = Color(0xFFE1F5EE);
-  static const verdeTexto = Color(0xFF0F6E56);
   static const amarelo = Color(0xFFEF9F27);
   static const amareloClaro = Color(0xFFFAEEDA);
-  static const amareloTexto = Color(0xFF854F0B);
   static const vermelho = Color(0xFFE24B4A);
   static const vermelhoClaro = Color(0xFFFCEBEB);
-  static const vermelhoTexto = Color(0xFFA32D2D);
   static const azul = Color(0xFF378ADD);
   static const azulClaro = Color(0xFFE6F1FB);
-  static const azulTexto = Color(0xFF185FA5);
   static const borda = Color(0xFFE5E7EB);
   static const textoSec = Color(0xFF6B7280);
 }
@@ -1124,7 +1120,7 @@ class _FormularioClienteDialogState extends State<FormularioClienteDialog> {
               style: const TextStyle(fontSize: 11, fontWeight: FontWeight.w600, color: _C.primario)),
           const SizedBox(height: 4),
           DropdownButtonFormField<String>(
-            value: valor,
+            initialValue: valor,
             decoration: _dec(''),
             style: const TextStyle(fontSize: 13, color: _C.primario),
             items: opcoes
@@ -1184,7 +1180,7 @@ class _DetalheClienteDialogState extends State<DetalheClienteDialog> {
     final c = widget.cliente;
     return Dialog(
       shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
-      child: Container(
+      child: SizedBox(
         width: 700,
         height: MediaQuery.of(context).size.height * 0.8,
         child: Column(
@@ -1232,7 +1228,7 @@ class _DetalheClienteDialogState extends State<DetalheClienteDialog> {
                               padding: const EdgeInsets.symmetric(
                                   horizontal: 7, vertical: 2),
                               decoration: BoxDecoration(
-                                color: Colors.white.withOpacity(0.15),
+                                color: Colors.white.withValues(alpha: 0.15),
                                 borderRadius: BorderRadius.circular(10),
                               ),
                               child: Text(c.tipoPessoa,
@@ -1247,8 +1243,8 @@ class _DetalheClienteDialogState extends State<DetalheClienteDialog> {
                                   horizontal: 7, vertical: 2),
                               decoration: BoxDecoration(
                                 color: c.scoreAbc == 'A'
-                                    ? _C.verde.withOpacity(0.3)
-                                    : _C.amarelo.withOpacity(0.3),
+                                    ? _C.verde.withValues(alpha: 0.3)
+                                    : _C.amarelo.withValues(alpha: 0.3),
                                 borderRadius: BorderRadius.circular(10),
                               ),
                               child: Text('Curva ${c.scoreAbc}',
