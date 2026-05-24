@@ -3,6 +3,8 @@ import 'package:supabase_flutter/supabase_flutter.dart';
 import '../../core/sync/sync_manager.dart';
 import 'clientes_screen.dart';
 import '../propostas/propostas_screen.dart';
+import '../apolices/apolices_screen.dart';
+import '../crm/crm_kanban_screen.dart';
 
 // ─────────────────────────────────────────────────────────────
 // PALETA DE CORES
@@ -607,9 +609,13 @@ class _DashboardScreenState extends State<DashboardScreen> {
         return const ClientesScreen(standalone: false);
       case 2:
         return const PropostasScreen(standalone: false);
+      case 3:
+        return const ApolicesScreen(standalone: false);
+      case 4:
+        return const CrmKanbanScreen(standalone: false);
       default:
         if (_loading) {
-          return Center(child: CircularProgressIndicator(color: _Cores.verde));
+          return const Center(child: CircularProgressIndicator(color: _Cores.verde));
         }
         return _buildDashboardConteudo();
     }
@@ -1190,7 +1196,7 @@ class _DashboardScreenState extends State<DashboardScreen> {
                 child: Icon(icon, color: cor, size: 16),
               ),
               const Spacer(),
-              Icon(Icons.arrow_upward_rounded,
+              const Icon(Icons.arrow_upward_rounded,
                   color: _Cores.verde, size: 14),
             ],
           ),

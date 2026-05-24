@@ -380,7 +380,7 @@ class _PropostasScreenState extends State<PropostasScreen> {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text(valor,
-                    style: TextStyle(
+                    style: const TextStyle(
                         fontSize: 18,
                         fontWeight: FontWeight.w700,
                         color: _C.primario)),
@@ -396,7 +396,7 @@ class _PropostasScreenState extends State<PropostasScreen> {
 
   // ── FLUXO DE STATUS VISUAL
   Widget _buildFluxoStatus() {
-    final etapas = StatusProposta.values;
+    const etapas = StatusProposta.values;
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
       decoration: BoxDecoration(
@@ -771,8 +771,9 @@ class _PropostasScreenState extends State<PropostasScreen> {
                 onSelected: (v) {
                   if (v == 'ver')    _abrirDetalhe(context, p);
                   if (v == 'editar') _abrirFormulario(context, proposta: p);
-                  if (v == 'aprovar' && p.status != StatusProposta.aprovada)
+                  if (v == 'aprovar' && p.status != StatusProposta.aprovada) {
                     _aprovar(context, p);
+                  }
                   if (v == 'recusar') _recusar(context, p);
                 },
                 itemBuilder: (_) => [
@@ -1626,6 +1627,7 @@ class DetalhePropostaDialog extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final p = proposta;
+    // ignore: no_leading_underscores_for_local_identifiers
     String _fReal(double v) =>
         'R\$ ${v.toStringAsFixed(2).replaceAll('.', ',').replaceAllMapped(RegExp(r'(\d{1,3})(?=(\d{3})+(?!\d))'), (m) => '${m[1]}.')}';
 
@@ -1766,7 +1768,7 @@ class DetalhePropostaDialog extends StatelessWidget {
   }
 
   Widget _buildFluxoVisual(Proposta p) {
-    final etapas = StatusProposta.values;
+    const etapas = StatusProposta.values;
     final atualIdx = etapas.indexOf(p.status);
     return Row(
       children: etapas.asMap().entries.expand((e) sync* {
@@ -1794,8 +1796,9 @@ class DetalhePropostaDialog extends StatelessWidget {
             ],
           ),
         );
-        if (s != etapas.last)
+        if (s != etapas.last) {
           yield const SizedBox(width: 4);
+        }
       }).toList(),
     );
   }
