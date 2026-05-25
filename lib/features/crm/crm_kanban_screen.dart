@@ -1,41 +1,46 @@
 import 'package:flutter/material.dart';
+// ignore: unused_import — será usado quando conectar ao Supabase
 import 'package:supabase_flutter/supabase_flutter.dart';
 
 // ─────────────────────────────────────────────────────────────
-// DESIGN SYSTEM — TEMA OBSIDIANA
-// Direção: Luxury/Refined — escuro profundo com acentos esmeralda
-// Tipografia: pesos extremos, letras espaçadas, hierarquia clara
+// DESIGN SYSTEM — ADAPTATIVO (CLARO / ESCURO)
 // ─────────────────────────────────────────────────────────────
 class _T {
+  static bool get _dark =>
+      WidgetsBinding.instance.platformDispatcher.platformBrightness ==
+      Brightness.dark;
+
   // Superfícies
-  static const bg          = Color(0xFF0A0F1A);  // Fundo geral — quase preto
-  static const surface0    = Color(0xFF0F1825);  // Coluna base
-  static const surface1    = Color(0xFF162035);  // Card base
-  static const surface2    = Color(0xFF1E2D45);  // Card hover / elevado
-  static const glass       = Color(0x1AFFFFFF);  // Glassmorphism overlay
+  static Color get bg       => _dark ? const Color(0xFF0A0F1A) : const Color(0xFFF4F3EF);
+  static Color get surface0 => _dark ? const Color(0xFF0F1825) : const Color(0xFFEFEEEA);
+  static Color get surface1 => _dark ? const Color(0xFF162035) : const Color(0xFFFFFFFF);
+  static Color get surface2 => _dark ? const Color(0xFF1E2D45) : const Color(0xFFF5F4F0);
+  // ignore: unused_element
+  static Color get glass    => _dark ? const Color(0x1AFFFFFF) : const Color(0x0A000000);
 
   // Acentos semânticos
-  static const esmeralda   = Color(0xFF00D9A3);  // Ganho / sucesso
-  static const esmeraldaDim= Color(0xFF0A3D2E);
-  static const ouro        = Color(0xFFFFB830);  // Renovação / atenção
-  static const ouroDim     = Color(0xFF3D2D00);
-  static const coral       = Color(0xFFFF5757);  // Perdido / perigo
-  static const coralDim    = Color(0xFF3D0F0F);
-  static const azul        = Color(0xFF4D9FFF);  // Lead / info
-  static const azulDim     = Color(0xFF0D2140);
-  static const violeta     = Color(0xFF9B6DFF);  // Cotação
-  static const violetaDim  = Color(0xFF1E1040);
-  static const ciano       = Color(0xFF00C8E0);  // Proposta
-  static const cianoDim    = Color(0xFF002D35);
+  static Color get esmeralda    => _dark ? const Color(0xFF00D9A3) : const Color(0xFF059669);
+  static Color get esmeraldaDim => _dark ? const Color(0xFF0A3D2E) : const Color(0xFFD1FAE5);
+  static Color get ouro         => _dark ? const Color(0xFFFFB830) : const Color(0xFFD97706);
+  static Color get ouroDim      => _dark ? const Color(0xFF3D2D00) : const Color(0xFFFEF3C7);
+  static Color get coral        => _dark ? const Color(0xFFFF5757) : const Color(0xFFDC2626);
+  static Color get coralDim     => _dark ? const Color(0xFF3D0F0F) : const Color(0xFFFEE2E2);
+  static Color get azul         => _dark ? const Color(0xFF4D9FFF) : const Color(0xFF2563EB);
+  static Color get azulDim      => _dark ? const Color(0xFF0D2140) : const Color(0xFFDBEAFE);
+  static Color get violeta      => _dark ? const Color(0xFF9B6DFF) : const Color(0xFF7C3AED);
+  static Color get violetaDim   => _dark ? const Color(0xFF1E1040) : const Color(0xFFEDE9FE);
+  static Color get ciano        => _dark ? const Color(0xFF00C8E0) : const Color(0xFF0891B2);
+  static Color get cianoDim     => _dark ? const Color(0xFF002D35) : const Color(0xFFCFFAFE);
 
   // Texto
-  static const txt1        = Color(0xFFEEF2FF);  // Primário
-  static const txt2        = Color(0xFF8A9BB8);  // Secundário
-  static const txt3        = Color(0xFF445570);  // Terciário / placeholder
+  static Color get txt1 => _dark ? const Color(0xFFEEF2FF) : const Color(0xFF0F1C2E);
+  static Color get txt2 => _dark ? const Color(0xFF8A9BB8) : const Color(0xFF6B7280);
+  static Color get txt3 => _dark ? const Color(0xFF445570) : const Color(0xFF9CA3AF);
 
   // Borda
-  static const borda       = Color(0xFF1E2D45);
-  static const bordaGlow   = Color(0xFF00D9A3);
+  static Color get borda    => _dark ? const Color(0xFF1E2D45) : const Color(0xFFE5E7EB);
+  // ignore: unused_element
+  static Color get bordaGlow => _dark ? const Color(0xFF00D9A3) : const Color(0xFF059669);
 }
 
 // ─────────────────────────────────────────────────────────────
@@ -138,6 +143,7 @@ class _CrmKanbanScreenState extends State<CrmKanbanScreen>
   String _filtroRamo = 'Todos';
   late AnimationController _pulseCtrl;
   late Animation<double> _pulseAnim;
+  // ignore: unused_field
   CardCRM? _cardArrastando;
 
   @override
@@ -241,13 +247,13 @@ class _CrmKanbanScreenState extends State<CrmKanbanScreen>
                 decoration: BoxDecoration(
                   color: _T.esmeraldaDim,
                   borderRadius: BorderRadius.circular(7),
-                  border: Border.all(color: _T.esmeralda.withOpacity(0.4)),
+                  border: Border.all(color: _T.esmeralda.withValues(alpha: 0.4)),
                 ),
-                child: const Icon(Icons.view_kanban_outlined,
+                child: Icon(Icons.view_kanban_outlined,
                     color: _T.esmeralda, size: 15),
               ),
               const SizedBox(width: 10),
-              const Text(
+              Text(
                 'CRM',
                 style: TextStyle(
                   fontSize: 18,
@@ -272,16 +278,16 @@ class _CrmKanbanScreenState extends State<CrmKanbanScreen>
           const Spacer(),
 
           // Busca compacta
-          Container(
+          SizedBox(
             width: 240,
             height: 34,
             child: TextField(
               controller: _busca,
-              style: const TextStyle(fontSize: 12, color: _T.txt1),
+              style: TextStyle(fontSize: 12, color: _T.txt1),
               decoration: InputDecoration(
                 hintText: 'Buscar cards...',
-                hintStyle: const TextStyle(fontSize: 12, color: _T.txt3),
-                prefixIcon: const Icon(Icons.search,
+                hintStyle: TextStyle(fontSize: 12, color: _T.txt3),
+                prefixIcon: Icon(Icons.search,
                     size: 16, color: _T.txt3),
                 filled: true,
                 fillColor: _T.surface1,
@@ -289,16 +295,16 @@ class _CrmKanbanScreenState extends State<CrmKanbanScreen>
                     const EdgeInsets.symmetric(horizontal: 12),
                 border: OutlineInputBorder(
                   borderRadius: BorderRadius.circular(8),
-                  borderSide: const BorderSide(color: _T.borda),
+                  borderSide: BorderSide(color: _T.borda),
                 ),
                 enabledBorder: OutlineInputBorder(
                   borderRadius: BorderRadius.circular(8),
-                  borderSide: const BorderSide(color: _T.borda),
+                  borderSide: BorderSide(color: _T.borda),
                 ),
                 focusedBorder: OutlineInputBorder(
                   borderRadius: BorderRadius.circular(8),
                   borderSide:
-                      const BorderSide(color: _T.esmeralda, width: 1.5),
+                      BorderSide(color: _T.esmeralda, width: 1.5),
                 ),
               ),
             ),
@@ -322,7 +328,7 @@ class _CrmKanbanScreenState extends State<CrmKanbanScreen>
                 borderRadius: BorderRadius.circular(8),
                 border: Border.all(color: _T.borda),
               ),
-              child: const Icon(Icons.refresh_outlined,
+              child: Icon(Icons.refresh_outlined,
                   size: 16, color: _T.txt2),
             ),
           ),
@@ -345,7 +351,7 @@ class _CrmKanbanScreenState extends State<CrmKanbanScreen>
           value: _filtroRamo,
           isDense: true,
           dropdownColor: _T.surface1,
-          style: const TextStyle(fontSize: 12, color: _T.txt1),
+          style: TextStyle(fontSize: 12, color: _T.txt1),
           items: ['Todos', 'Auto', 'Vida', 'Saúde', 'Residencial', 'Empresarial']
               .map((o) => DropdownMenuItem(value: o, child: Text(o)))
               .toList(),
@@ -385,7 +391,7 @@ class _CrmKanbanScreenState extends State<CrmKanbanScreen>
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Text(label,
-              style: const TextStyle(
+              style: TextStyle(
                   fontSize: 9,
                   fontWeight: FontWeight.w700,
                   color: _T.txt3,
@@ -414,7 +420,7 @@ class _CrmKanbanScreenState extends State<CrmKanbanScreen>
         children: [
           Text(
             '${_totalCards == 0 ? 'Nenhum' : _totalCards} card${_totalCards != 1 ? 's' : ''} no funil',
-            style: const TextStyle(fontSize: 12, color: _T.txt3),
+            style: TextStyle(fontSize: 12, color: _T.txt3),
           ),
           const Spacer(),
           // Legenda rápida
@@ -433,7 +439,7 @@ class _CrmKanbanScreenState extends State<CrmKanbanScreen>
                     const SizedBox(width: 4),
                     Text(
                       '${c.titulo} (${_cardsColuna(c).length})',
-                      style: const TextStyle(
+                      style: TextStyle(
                           fontSize: 10, color: _T.txt3),
                     ),
                   ],
@@ -487,7 +493,7 @@ class _CrmKanbanScreenState extends State<CrmKanbanScreen>
             borderRadius: BorderRadius.circular(14),
             border: Border.all(
               color: isReceiving
-                  ? col.acento.withOpacity(0.6)
+                  ? col.acento.withValues(alpha: 0.6)
                   : _T.borda,
               width: isReceiving ? 1.5 : 0.5,
             ),
@@ -550,7 +556,7 @@ class _CrmKanbanScreenState extends State<CrmKanbanScreen>
                   shape: BoxShape.circle,
                   boxShadow: [
                     BoxShadow(
-                      color: col.acento.withOpacity(0.5),
+                      color: col.acento.withValues(alpha: 0.5),
                       blurRadius: 6,
                       spreadRadius: 1,
                     ),
@@ -576,7 +582,7 @@ class _CrmKanbanScreenState extends State<CrmKanbanScreen>
                   color: col.acentoDim,
                   borderRadius: BorderRadius.circular(10),
                   border: Border.all(
-                      color: col.acento.withOpacity(0.3)),
+                      color: col.acento.withValues(alpha: 0.3)),
                 ),
                 child: Text(
                   '$total',
@@ -596,12 +602,12 @@ class _CrmKanbanScreenState extends State<CrmKanbanScreen>
               style: TextStyle(
                 fontSize: 13,
                 fontWeight: FontWeight.w700,
-                color: _T.txt1.withOpacity(0.8),
+                color: _T.txt1.withValues(alpha: 0.8),
               ),
             ),
             Text(
               'valor estimado',
-              style: const TextStyle(fontSize: 9, color: _T.txt3),
+              style: TextStyle(fontSize: 9, color: _T.txt3),
             ),
           ],
         ],
@@ -614,10 +620,10 @@ class _CrmKanbanScreenState extends State<CrmKanbanScreen>
       margin: const EdgeInsets.all(10),
       padding: const EdgeInsets.symmetric(vertical: 28),
       decoration: BoxDecoration(
-        color: _T.surface1.withOpacity(0.4),
+        color: _T.surface1.withValues(alpha: 0.4),
         borderRadius: BorderRadius.circular(10),
         border: Border.all(
-          color: col.acento.withOpacity(0.1),
+          color: col.acento.withValues(alpha: 0.1),
           style: BorderStyle.solid,
         ),
       ),
@@ -627,7 +633,7 @@ class _CrmKanbanScreenState extends State<CrmKanbanScreen>
             animation: _pulseAnim,
             builder: (_, __) => Opacity(
               opacity: _pulseAnim.value,
-              child: Icon(col.icone, size: 28, color: col.acento.withOpacity(0.4)),
+              child: Icon(col.icone, size: 28, color: col.acento.withValues(alpha: 0.4)),
             ),
           ),
           const SizedBox(height: 8),
@@ -642,7 +648,7 @@ class _CrmKanbanScreenState extends State<CrmKanbanScreen>
           const SizedBox(height: 2),
           Text(
             'Arraste ou adicione',
-            style: TextStyle(fontSize: 10, color: _T.txt3.withOpacity(0.6)),
+            style: TextStyle(fontSize: 10, color: _T.txt3.withValues(alpha: 0.6)),
           ),
         ],
       ),
@@ -686,14 +692,14 @@ class _CrmKanbanScreenState extends State<CrmKanbanScreen>
         borderRadius: BorderRadius.circular(10),
         border: Border.all(
           color: isDragging
-              ? col.acento.withOpacity(0.5)
+              ? col.acento.withValues(alpha: 0.5)
               : _T.borda,
           width: isDragging ? 1.5 : 0.5,
         ),
         boxShadow: isDragging
             ? [
                 BoxShadow(
-                  color: col.acento.withOpacity(0.2),
+                  color: col.acento.withValues(alpha: 0.2),
                   blurRadius: 20,
                   spreadRadius: 2,
                 ),
@@ -731,7 +737,7 @@ class _CrmKanbanScreenState extends State<CrmKanbanScreen>
                     color: _T.ouroDim,
                     borderRadius: BorderRadius.circular(4),
                   ),
-                  child: const Text(
+                  child: Text(
                     'RENOVAÇÃO',
                     style: TextStyle(
                         fontSize: 8,
@@ -763,7 +769,7 @@ class _CrmKanbanScreenState extends State<CrmKanbanScreen>
           // Título
           Text(
             card.titulo,
-            style: const TextStyle(
+            style: TextStyle(
               fontSize: 13,
               fontWeight: FontWeight.w600,
               color: _T.txt1,
@@ -775,13 +781,13 @@ class _CrmKanbanScreenState extends State<CrmKanbanScreen>
           // Cliente
           Row(
             children: [
-              const Icon(Icons.person_outline,
+              Icon(Icons.person_outline,
                   size: 11, color: _T.txt3),
               const SizedBox(width: 4),
               Expanded(
                 child: Text(
                   card.cliente,
-                  style: const TextStyle(
+                  style: TextStyle(
                       fontSize: 11, color: _T.txt2),
                   overflow: TextOverflow.ellipsis,
                 ),
@@ -794,7 +800,7 @@ class _CrmKanbanScreenState extends State<CrmKanbanScreen>
           // Valor estimado
           Text(
             _fReal(card.valorEstimado),
-            style: const TextStyle(
+            style: TextStyle(
               fontSize: 15,
               fontWeight: FontWeight.w700,
               color: _T.txt1,
@@ -811,7 +817,7 @@ class _CrmKanbanScreenState extends State<CrmKanbanScreen>
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
                   Text('Probabilidade',
-                      style: const TextStyle(
+                      style: TextStyle(
                           fontSize: 9, color: _T.txt3)),
                   Text('${card.probabilidade}%',
                       style: TextStyle(
@@ -854,7 +860,7 @@ class _CrmKanbanScreenState extends State<CrmKanbanScreen>
               Expanded(
                 child: Text(
                   card.corretor,
-                  style: const TextStyle(
+                  style: TextStyle(
                       fontSize: 10, color: _T.txt3),
                   overflow: TextOverflow.ellipsis,
                 ),
@@ -870,11 +876,11 @@ class _CrmKanbanScreenState extends State<CrmKanbanScreen>
                   ),
                   child: Row(
                     children: [
-                      const Icon(Icons.notifications_outlined,
+                      Icon(Icons.notifications_outlined,
                           size: 9, color: _T.coral),
                       const SizedBox(width: 2),
                       Text('${card.atividadesPendentes}',
-                          style: const TextStyle(
+                          style: TextStyle(
                               fontSize: 9,
                               color: _T.coral,
                               fontWeight: FontWeight.w700)),
@@ -886,7 +892,7 @@ class _CrmKanbanScreenState extends State<CrmKanbanScreen>
               // Data prevista
               Text(
                 card.dataFechamento,
-                style: const TextStyle(fontSize: 9, color: _T.txt3),
+                style: TextStyle(fontSize: 9, color: _T.txt3),
               ),
             ],
           ),
@@ -900,17 +906,17 @@ class _CrmKanbanScreenState extends State<CrmKanbanScreen>
                 color: _T.coralDim,
                 borderRadius: BorderRadius.circular(6),
                 border: Border.all(
-                    color: _T.coral.withOpacity(0.3)),
+                    color: _T.coral.withValues(alpha: 0.3)),
               ),
               child: Row(
                 children: [
-                  const Icon(Icons.info_outline,
+                  Icon(Icons.info_outline,
                       size: 11, color: _T.coral),
                   const SizedBox(width: 5),
                   Expanded(
                     child: Text(
                       card.motivoPerda!,
-                      style: const TextStyle(
+                      style: TextStyle(
                           fontSize: 10, color: _T.coral),
                       overflow: TextOverflow.ellipsis,
                     ),
@@ -931,22 +937,22 @@ class _CrmKanbanScreenState extends State<CrmKanbanScreen>
         margin: const EdgeInsets.fromLTRB(10, 0, 10, 10),
         padding: const EdgeInsets.symmetric(vertical: 10),
         decoration: BoxDecoration(
-          color: _T.surface1.withOpacity(0.5),
+          color: _T.surface1.withValues(alpha: 0.5),
           borderRadius: BorderRadius.circular(8),
           border: Border.all(
-            color: col.acento.withOpacity(0.2),
+            color: col.acento.withValues(alpha: 0.2),
           ),
         ),
         child: Row(
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
-            Icon(Icons.add, size: 14, color: col.acento.withOpacity(0.6)),
+            Icon(Icons.add, size: 14, color: col.acento.withValues(alpha: 0.6)),
             const SizedBox(width: 5),
             Text(
               'Adicionar card',
               style: TextStyle(
                 fontSize: 11,
-                color: col.acento.withOpacity(0.6),
+                color: col.acento.withValues(alpha: 0.6),
                 fontWeight: FontWeight.w500,
               ),
             ),
@@ -966,12 +972,12 @@ class _CrmKanbanScreenState extends State<CrmKanbanScreen>
             animation: _pulseAnim,
             builder: (_, __) => Opacity(
               opacity: _pulseAnim.value,
-              child: const Icon(Icons.view_kanban_outlined,
+              child: Icon(Icons.view_kanban_outlined,
                   size: 48, color: _T.esmeralda),
             ),
           ),
           const SizedBox(height: 16),
-          const Text('Carregando funil...',
+          Text('Carregando funil...',
               style: TextStyle(
                   fontSize: 14,
                   color: _T.txt2,
@@ -1108,11 +1114,11 @@ class _DialogMotivoPerdida extends StatelessWidget {
                     color: _T.coralDim,
                     borderRadius: BorderRadius.circular(9),
                   ),
-                  child: const Icon(Icons.cancel_outlined,
+                  child: Icon(Icons.cancel_outlined,
                       color: _T.coral, size: 18),
                 ),
                 const SizedBox(width: 12),
-                const Text('Marcar como Perdido',
+                Text('Marcar como Perdido',
                     style: TextStyle(
                         fontSize: 16,
                         fontWeight: FontWeight.w700,
@@ -1120,12 +1126,12 @@ class _DialogMotivoPerdida extends StatelessWidget {
               ],
             ),
             const SizedBox(height: 16),
-            const Text(
+            Text(
               'Informe o motivo da perda. Este dado alimenta os relatórios de análise.',
               style: TextStyle(fontSize: 13, color: _T.txt2, height: 1.5),
             ),
             const SizedBox(height: 16),
-            const Text('Motivo*',
+            Text('Motivo*',
                 style: TextStyle(
                     fontSize: 11,
                     fontWeight: FontWeight.w600,
@@ -1135,23 +1141,23 @@ class _DialogMotivoPerdida extends StatelessWidget {
             TextField(
               controller: controller,
               maxLines: 3,
-              style: const TextStyle(fontSize: 13, color: _T.txt1),
+              style: TextStyle(fontSize: 13, color: _T.txt1),
               decoration: InputDecoration(
                 hintText: 'Ex: Preço acima do concorrente...',
-                hintStyle: const TextStyle(color: _T.txt3, fontSize: 13),
+                hintStyle: TextStyle(color: _T.txt3, fontSize: 13),
                 filled: true,
                 fillColor: _T.surface2,
                 border: OutlineInputBorder(
                   borderRadius: BorderRadius.circular(8),
-                  borderSide: const BorderSide(color: _T.borda),
+                  borderSide: BorderSide(color: _T.borda),
                 ),
                 enabledBorder: OutlineInputBorder(
                   borderRadius: BorderRadius.circular(8),
-                  borderSide: const BorderSide(color: _T.borda),
+                  borderSide: BorderSide(color: _T.borda),
                 ),
                 focusedBorder: OutlineInputBorder(
                   borderRadius: BorderRadius.circular(8),
-                  borderSide: const BorderSide(color: _T.coral, width: 1.5),
+                  borderSide: BorderSide(color: _T.coral, width: 1.5),
                 ),
               ),
             ),
@@ -1163,7 +1169,7 @@ class _DialogMotivoPerdida extends StatelessWidget {
                     onPressed: () => Navigator.of(context).pop(),
                     style: OutlinedButton.styleFrom(
                       foregroundColor: _T.txt2,
-                      side: const BorderSide(color: _T.borda),
+                      side: BorderSide(color: _T.borda),
                       shape: RoundedRectangleBorder(
                           borderRadius: BorderRadius.circular(8)),
                       padding: const EdgeInsets.symmetric(vertical: 12),
@@ -1288,7 +1294,7 @@ class _DialogNovoCardState extends State<_DialogNovoCard> {
                 ),
                 border: Border(
                   bottom: BorderSide(
-                      color: _coluna.acento.withOpacity(0.3)),
+                      color: _coluna.acento.withValues(alpha: 0.3)),
                 ),
               ),
               child: Row(
@@ -1306,7 +1312,7 @@ class _DialogNovoCardState extends State<_DialogNovoCard> {
                   const Spacer(),
                   GestureDetector(
                     onTap: () => Navigator.of(context).pop(),
-                    child: const Icon(Icons.close, color: _T.txt3, size: 18),
+                    child: Icon(Icons.close, color: _T.txt3, size: 18),
                   ),
                 ],
               ),
@@ -1341,7 +1347,7 @@ class _DialogNovoCardState extends State<_DialogNovoCard> {
                                   borderRadius: BorderRadius.circular(6),
                                   border: Border.all(
                                     color: sel
-                                        ? c.acento.withOpacity(0.6)
+                                        ? c.acento.withValues(alpha: 0.6)
                                         : _T.borda,
                                   ),
                                 ),
@@ -1377,9 +1383,9 @@ class _DialogNovoCardState extends State<_DialogNovoCard> {
                                 _lbl('Ramo'),
                                 const SizedBox(height: 6),
                                 DropdownButtonFormField<String>(
-                                  value: _ramo,
+                                  initialValue: _ramo,
                                   dropdownColor: _T.surface2,
-                                  style: const TextStyle(
+                                  style: TextStyle(
                                       fontSize: 13, color: _T.txt1),
                                   decoration: _dec(''),
                                   items: ['Auto', 'Vida', 'Saúde',
@@ -1425,7 +1431,7 @@ class _DialogNovoCardState extends State<_DialogNovoCard> {
                           inactiveTrackColor: _T.surface2,
                           thumbColor: _coluna.acento,
                           overlayColor:
-                              _coluna.acento.withOpacity(0.2),
+                              _coluna.acento.withValues(alpha: 0.2),
                           trackHeight: 4,
                         ),
                         child: Slider(
@@ -1461,12 +1467,12 @@ class _DialogNovoCardState extends State<_DialogNovoCard> {
                                 ),
                               ),
                               child: _ehRenovacao
-                                  ? const Icon(Icons.check,
+                                  ? Icon(Icons.check,
                                       size: 12, color: _T.bg)
                                   : null,
                             ),
                             const SizedBox(width: 8),
-                            const Text('Este card é uma renovação',
+                            Text('Este card é uma renovação',
                                 style: TextStyle(
                                     fontSize: 13, color: _T.txt2)),
                           ],
@@ -1481,7 +1487,7 @@ class _DialogNovoCardState extends State<_DialogNovoCard> {
             // Footer
             Container(
               padding: const EdgeInsets.all(16),
-              decoration: const BoxDecoration(
+              decoration: BoxDecoration(
                 border: Border(top: BorderSide(color: _T.borda)),
               ),
               child: Row(
@@ -1491,7 +1497,7 @@ class _DialogNovoCardState extends State<_DialogNovoCard> {
                       onPressed: () => Navigator.of(context).pop(),
                       style: OutlinedButton.styleFrom(
                         foregroundColor: _T.txt2,
-                        side: const BorderSide(color: _T.borda),
+                        side: BorderSide(color: _T.borda),
                         shape: RoundedRectangleBorder(
                             borderRadius: BorderRadius.circular(8)),
                         padding: const EdgeInsets.symmetric(vertical: 12),
@@ -1527,7 +1533,7 @@ class _DialogNovoCardState extends State<_DialogNovoCard> {
   }
 
   Widget _lbl(String t) => Text(t,
-      style: const TextStyle(
+      style: TextStyle(
           fontSize: 11,
           fontWeight: FontWeight.w600,
           color: _T.txt2,
@@ -1543,7 +1549,7 @@ class _DialogNovoCardState extends State<_DialogNovoCard> {
         TextFormField(
           controller: ctrl,
           keyboardType: numero ? TextInputType.number : TextInputType.text,
-          style: const TextStyle(fontSize: 13, color: _T.txt1),
+          style: TextStyle(fontSize: 13, color: _T.txt1),
           decoration: _dec(hint ?? ''),
           validator: obrig
               ? (v) => (v == null || v.isEmpty) ? 'Obrigatório' : null
@@ -1555,24 +1561,24 @@ class _DialogNovoCardState extends State<_DialogNovoCard> {
 
   InputDecoration _dec(String hint) => InputDecoration(
         hintText: hint,
-        hintStyle: const TextStyle(color: _T.txt3, fontSize: 12),
+        hintStyle: TextStyle(color: _T.txt3, fontSize: 12),
         filled: true,
         fillColor: _T.surface2,
         contentPadding:
             const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
         border: OutlineInputBorder(
             borderRadius: BorderRadius.circular(8),
-            borderSide: const BorderSide(color: _T.borda)),
+            borderSide: BorderSide(color: _T.borda)),
         enabledBorder: OutlineInputBorder(
             borderRadius: BorderRadius.circular(8),
-            borderSide: const BorderSide(color: _T.borda)),
+            borderSide: BorderSide(color: _T.borda)),
         focusedBorder: OutlineInputBorder(
             borderRadius: BorderRadius.circular(8),
             borderSide: BorderSide(
                 color: _coluna.acento, width: 1.5)),
         errorBorder: OutlineInputBorder(
             borderRadius: BorderRadius.circular(8),
-            borderSide: const BorderSide(color: _T.coral)),
+            borderSide: BorderSide(color: _T.coral)),
       );
 }
 
@@ -1620,10 +1626,10 @@ class _DialogDetalheCard extends StatelessWidget {
                               padding: const EdgeInsets.symmetric(
                                   horizontal: 7, vertical: 2),
                               decoration: BoxDecoration(
-                                color: col.acento.withOpacity(0.15),
+                                color: col.acento.withValues(alpha: 0.15),
                                 borderRadius: BorderRadius.circular(4),
                                 border: Border.all(
-                                    color: col.acento.withOpacity(0.4)),
+                                    color: col.acento.withValues(alpha: 0.4)),
                               ),
                               child: Text(col.titulo,
                                   style: TextStyle(
@@ -1641,7 +1647,7 @@ class _DialogDetalheCard extends StatelessWidget {
                                   color: _T.ouroDim,
                                   borderRadius: BorderRadius.circular(4),
                                 ),
-                                child: const Text('RENOVAÇÃO',
+                                child: Text('RENOVAÇÃO',
                                     style: TextStyle(
                                         fontSize: 9,
                                         color: _T.ouro,
@@ -1653,20 +1659,20 @@ class _DialogDetalheCard extends StatelessWidget {
                         ),
                         const SizedBox(height: 8),
                         Text(card.titulo,
-                            style: const TextStyle(
+                            style: TextStyle(
                                 fontSize: 16,
                                 fontWeight: FontWeight.w700,
                                 color: _T.txt1)),
                         const SizedBox(height: 2),
                         Text(card.cliente,
-                            style: const TextStyle(
+                            style: TextStyle(
                                 fontSize: 13, color: _T.txt2)),
                       ],
                     ),
                   ),
                   GestureDetector(
                     onTap: () => Navigator.of(context).pop(),
-                    child: const Icon(Icons.close,
+                    child: Icon(Icons.close,
                         color: _T.txt3, size: 20),
                   ),
                 ],
@@ -1687,14 +1693,14 @@ class _DialogDetalheCard extends StatelessWidget {
                         color: _T.surface2,
                         borderRadius: BorderRadius.circular(10),
                         border: Border.all(
-                            color: col.acento.withOpacity(0.2)),
+                            color: col.acento.withValues(alpha: 0.2)),
                       ),
                       child: Row(
                         children: [
                           Column(
                             crossAxisAlignment: CrossAxisAlignment.start,
                             children: [
-                              const Text('Valor estimado',
+                              Text('Valor estimado',
                                   style: TextStyle(
                                       fontSize: 10, color: _T.txt3)),
                               Text(_fReal(card.valorEstimado),
@@ -1708,7 +1714,7 @@ class _DialogDetalheCard extends StatelessWidget {
                           Column(
                             crossAxisAlignment: CrossAxisAlignment.end,
                             children: [
-                              const Text('Probabilidade',
+                              Text('Probabilidade',
                                   style: TextStyle(
                                       fontSize: 10, color: _T.txt3)),
                               Text('${card.probabilidade}%',
@@ -1740,12 +1746,12 @@ class _DialogDetalheCard extends StatelessWidget {
                           color: _T.coralDim,
                           borderRadius: BorderRadius.circular(8),
                           border: Border.all(
-                              color: _T.coral.withOpacity(0.3)),
+                              color: _T.coral.withValues(alpha: 0.3)),
                         ),
                         child: Row(
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
-                            const Icon(Icons.info_outline,
+                            Icon(Icons.info_outline,
                                 color: _T.coral, size: 16),
                             const SizedBox(width: 8),
                             Expanded(
@@ -1753,14 +1759,14 @@ class _DialogDetalheCard extends StatelessWidget {
                                 crossAxisAlignment:
                                     CrossAxisAlignment.start,
                                 children: [
-                                  const Text('Motivo da perda',
+                                  Text('Motivo da perda',
                                       style: TextStyle(
                                           fontSize: 11,
                                           fontWeight: FontWeight.w600,
                                           color: _T.coral)),
                                   const SizedBox(height: 3),
                                   Text(card.motivoPerda!,
-                                      style: const TextStyle(
+                                      style: TextStyle(
                                           fontSize: 12,
                                           color: _T.txt2)),
                                 ],
@@ -1773,7 +1779,7 @@ class _DialogDetalheCard extends StatelessWidget {
 
                     const SizedBox(height: 20),
                     // Barra de prob
-                    const Text('Probabilidade de fechamento',
+                    Text('Probabilidade de fechamento',
                         style: TextStyle(
                             fontSize: 10,
                             color: _T.txt3,
@@ -1797,7 +1803,7 @@ class _DialogDetalheCard extends StatelessWidget {
             // Footer
             Container(
               padding: const EdgeInsets.all(16),
-              decoration: const BoxDecoration(
+              decoration: BoxDecoration(
                 border: Border(top: BorderSide(color: _T.borda)),
               ),
               child: Row(
@@ -1809,7 +1815,7 @@ class _DialogDetalheCard extends StatelessWidget {
                       label: const Text('Fechar'),
                       style: OutlinedButton.styleFrom(
                         foregroundColor: _T.txt2,
-                        side: const BorderSide(color: _T.borda),
+                        side: BorderSide(color: _T.borda),
                         shape: RoundedRectangleBorder(
                             borderRadius: BorderRadius.circular(8)),
                       ),
@@ -1847,11 +1853,11 @@ class _DialogDetalheCard extends StatelessWidget {
           SizedBox(
             width: 150,
             child: Text(label,
-                style: const TextStyle(fontSize: 12, color: _T.txt3)),
+                style: TextStyle(fontSize: 12, color: _T.txt3)),
           ),
           Expanded(
             child: Text(valor,
-                style: const TextStyle(
+                style: TextStyle(
                     fontSize: 12,
                     fontWeight: FontWeight.w500,
                     color: _T.txt1)),

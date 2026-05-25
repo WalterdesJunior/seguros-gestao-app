@@ -5,6 +5,7 @@ import 'clientes_screen.dart';
 import '../propostas/propostas_screen.dart';
 import '../apolices/apolices_screen.dart';
 import '../crm/crm_kanban_screen.dart';
+import '../sinistros/sinistros_screen.dart';
 
 // ─────────────────────────────────────────────────────────────
 // PALETA DE CORES
@@ -613,6 +614,8 @@ class _DashboardScreenState extends State<DashboardScreen> {
         return const ApolicesScreen(standalone: false);
       case 4:
         return const CrmKanbanScreen(standalone: false);
+      case 5:
+        return const SinistrosScreen(standalone: false);
       default:
         if (_loading) {
           return const Center(child: CircularProgressIndicator(color: _Cores.verde));
